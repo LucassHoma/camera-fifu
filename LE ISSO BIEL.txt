@@ -17,5 +17,3 @@ A câmera 7 restaura a visão normal do Minecraft. Ela desliga o sistema de câm
 A câmera 8 é a de pré-jogo. Ela segue o mit, configurável nas opções do addon. Enquanto ele estiver a até 200 blocos do operador, a câmera acompanha ele de forma suave. Se ele se afastar mais que isso, a câmera muda sozinha para uma visão fixa aleatória entre as câmeras 4, 5 ou 6. Se ele ficar parado por 40 segundos ou mais, aparece na tela do operador a mensagem Voltamos já, com o subtítulo Aguarde um instante, útil pra quando ele vai comer e cagar.
 
 Quando não tem bola no campo, as câmeras 1, 2 e 3 passam a seguir o árbitro com a tag juiz, para a transmissão nunca ficar sem foco durante pausas ou intervalos.
-
-Na prática, quem transmite deixa um cliente jogando normalmente e outro cliente, em modo espectador, só para a câmera. O OBS captura a janela desse segundo cliente e o operador troca de câmera durante a partida conforme a jogada pede. Antes do jogo, use o Checklist para conferir tudo, posicione os marcadores no estádio e teste cada ângulo por alguns segundos. Para mais detalhes de instalação, marcadores e solução de problemas, consulte o TUTORIAL.md.
