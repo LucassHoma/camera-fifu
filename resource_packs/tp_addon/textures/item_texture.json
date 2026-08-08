@@ -34,6 +34,9 @@
     },
     "tp_guia_cameras": {
       "textures": "textures/items/guia_cameras"
+    },
+    "tp_cam_passagem": {
+      "textures": "textures/items/cam_passagem"
     }
   }
 }

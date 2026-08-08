@@ -34,6 +34,28 @@ export const CAMERA_CONFIG = {
 
   checklistItemId: "tp:checklist",
   cameraGuideItemId: "tp:guia_cameras",
+  transmitModeItemId: "tp:cam_passagem",
+
+  /** Modo Transmitir (off-hand): invisibilidade, HUD parcial e sem colisão com fc:ball. */
+  transmitMode: {
+    checkRadius: 2.75,
+    minDistance: 1.05,
+    pushStrength: 0.5,
+    invisibilitySeconds: 30,
+    hideHud: true,
+    /** Elementos do /hud hide — hotbar fica visível para trocar câmeras. */
+    hideHudElements: ["paper_doll", "armor", "tooltips", "touch_controls"],
+  },
+
+  /** @deprecated Use transmitModeItemId */
+  ballBypassItemId: "tp:cam_passagem",
+
+  /** @deprecated Use transmitMode */
+  ballBypass: {
+    checkRadius: 2.75,
+    minDistance: 1.05,
+    pushStrength: 0.5,
+  },
 
   /** Linhas exibidas ao usar o item Checklist (clique direito). */
   broadcastChecklist: [
@@ -235,6 +257,7 @@ export const CAMERA_KIT_ITEMS = [
   { id: "tp:controle_pregame", amount: 1 },
   { id: "tp:checklist", amount: 1 },
   { id: "tp:guia_cameras", amount: 1 },
+  { id: "tp:cam_passagem", amount: 1 },
   { id: "tp:camera_bola", amount: 4 },
   { id: "tp:camera_torcida", amount: 4 },
   { id: "tp:mira_torcida", amount: 4 },

@@ -9,11 +9,84 @@
     },
     "components": {
       "minecraft:icon": "tp_checklist",
+      "minecraft:render_offsets": {
+        "main_hand": {
+          "first_person": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              0.022,
+              0.022,
+              0.022
+            ]
+          },
+          "third_person": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              0.022,
+              0.022,
+              0.022
+            ]
+          }
+        },
+        "off_hand": {
+          "first_person": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              0.018699999999999998,
+              0.018699999999999998,
+              0.018699999999999998
+            ]
+          },
+          "third_person": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              0.018699999999999998,
+              0.018699999999999998,
+              0.018699999999999998
+            ]
+          }
+        }
+      },
       "minecraft:display_name": {
         "value": "item.tp:checklist.name"
       },
       "minecraft:max_stack_size": 1,
-      "minecraft:hand_equipped": true,
       "minecraft:food": {
         "nutrition": 0,
         "saturation_modifier": 0,

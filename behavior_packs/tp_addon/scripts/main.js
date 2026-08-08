@@ -7,6 +7,10 @@ import { registerCameraItemHandlers } from "./camera/itemHandler.js";
 import { registerChatHandlers } from "./camera/chatHandler.js";
 import { registerPermissionHandlers } from "./camera/services/permissions.js";
 import { registerInventoryGuard } from "./camera/services/inventoryGuard.js";
+import {
+  registerTransmitModeHandlers,
+  tickTransmitMode,
+} from "./camera/services/ballCollisionBypass.js";
 import { ballTracker } from "./camera/services/ballTracker.js";
 import { celebrationDetector } from "./camera/services/celebrationDetector.js";
 
@@ -40,9 +44,11 @@ registerCameraItemHandlers();
 registerChatHandlers();
 registerPermissionHandlers();
 registerInventoryGuard();
+registerTransmitModeHandlers();
 
 system.runInterval(() => {
   tickCameraManagers();
+  tickTransmitMode();
 
   celebrateTickCounter += CAMERA_CONFIG.updateIntervalTicks;
 
