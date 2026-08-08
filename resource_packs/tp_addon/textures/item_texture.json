@@ -1,0 +1,39 @@
+{
+  "resource_pack_name": "tp_addon",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "tp_exemplo_item": {
+      "textures": "textures/items/exemplo_item"
+    },
+    "tp_controle_auto": {
+      "textures": "textures/items/controle_auto"
+    },
+    "tp_controle_bola": {
+      "textures": "textures/items/controle_bola"
+    },
+    "tp_controle_jogador": {
+      "textures": "textures/items/controle_jogador"
+    },
+    "tp_controle_torcida": {
+      "textures": "textures/items/controle_torcida"
+    },
+    "tp_controle_gol": {
+      "textures": "textures/items/controle_gol"
+    },
+    "tp_controle_lateral": {
+      "textures": "textures/items/controle_lateral"
+    },
+    "tp_controle_normal": {
+      "textures": "textures/items/controle_normal"
+    },
+    "tp_controle_pregame": {
+      "textures": "textures/items/controle_pregame"
+    },
+    "tp_checklist": {
+      "textures": "textures/items/checklist"
+    },
+    "tp_guia_cameras": {
+      "textures": "textures/items/guia_cameras"
+    }
+  }
+}

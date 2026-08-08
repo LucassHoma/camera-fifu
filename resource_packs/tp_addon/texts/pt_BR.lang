@@ -1,0 +1,44 @@
+item.tp:exemplo_item.name=Item de Exemplo
+
+block.tp:exemplo_bloco.name=Bloco de Exemplo
+
+entity.tp:exemplo_entidade.name=Entidade de Exemplo
+
+
+
+block.tp:camera_bola.name=Posição Câmera 2
+
+block.tp:camera_torcida.name=Posição Câmera 4
+
+block.tp:camera_gol.name=Posição Câmera 5
+
+block.tp:camera_lateral.name=Posição Câmera 6
+
+block.tp:mira_torcida.name=Mira Câmera 4
+
+block.tp:mira_gol.name=Mira Câmera 5
+
+block.tp:mira_lateral.name=Mira Câmera 6
+
+
+
+item.tp:controle_auto.name=Câmera 1
+
+item.tp:controle_bola.name=Câmera 2
+
+item.tp:controle_jogador.name=Câmera 3
+
+item.tp:controle_torcida.name=Câmera 4
+
+item.tp:controle_gol.name=Câmera 5
+
+item.tp:controle_lateral.name=Câmera 6
+
+item.tp:controle_normal.name=Câmera 7
+
+item.tp:controle_pregame.name=Câmera 8
+
+item.tp:checklist.name=Checklist
+
+item.tp:guia_cameras.name=Guia das Câmeras
+

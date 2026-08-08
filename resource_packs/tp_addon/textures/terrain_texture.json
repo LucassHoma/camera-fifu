@@ -1,0 +1,32 @@
+{
+  "resource_pack_name": "tp_addon",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "tp_exemplo_bloco": {
+      "textures": "textures/blocks/exemplo_bloco"
+    },
+    "tp_camera_bola": {
+      "textures": "textures/blocks/camera_bola"
+    },
+    "tp_camera_torcida": {
+      "textures": "textures/blocks/camera_torcida"
+    },
+    "tp_camera_gol": {
+      "textures": "textures/blocks/camera_gol"
+    },
+    "tp_camera_lateral": {
+      "textures": "textures/blocks/camera_lateral"
+    },
+    "tp_mira_torcida": {
+      "textures": "textures/blocks/mira_torcida"
+    },
+    "tp_mira_gol": {
+      "textures": "textures/blocks/mira_gol"
+    },
+    "tp_mira_lateral": {
+      "textures": "textures/blocks/mira_lateral"
+    }
+  }
+}
