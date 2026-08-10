@@ -52,6 +52,6 @@ export function registerChatHandlers() {
   }
 
   console.warn(
-    "[tp_addon] Chat API indisponível — use /scriptevent tp:camera kit para receber os itens."
+    "[camera_shino] Chat API indisponível — use /scriptevent tp:camera kit para receber os itens."
   );
 }

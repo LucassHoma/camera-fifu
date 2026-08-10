@@ -1,34 +1,38 @@
-{
-  "format_version": 2,
-  "header": {
-    "name": "Transmissão Profissional BP v1.3",
-    "description": "Behavior Pack do addon Transmissão Profissional v1.3.",
-    "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "version": [1, 3, 5],
-    "min_engine_version": [1, 21, 9]
-  },
-  "modules": [
-    {
-      "type": "data",
-      "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567891",
-      "version": [1, 3, 5]
-    },
-    {
-      "type": "script",
-      "language": "javascript",
-      "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567892",
-      "version": [1, 3, 5],
-      "entry": "scripts/main.js"
-    }
-  ],
-  "dependencies": [
-    {
-      "uuid": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
-      "version": [1, 3, 5]
-    },
-    {
-      "module_name": "@minecraft/server",
-      "version": "1.18.0"
-    }
-  ]
-}
+{
+  "format_version": 2,
+  "header": {
+    "name": "Camera-shino BP v1.5",
+    "description": "Behavior Pack do addon Camera-shino v1.5.",
+    "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "version": [1, 5, 0],
+    "min_engine_version": [1, 21, 9]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567891",
+      "version": [1, 5, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567892",
+      "version": [1, 5, 0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "version": [1, 5, 0]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.18.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.3.0"
+    }
+  ]
+}

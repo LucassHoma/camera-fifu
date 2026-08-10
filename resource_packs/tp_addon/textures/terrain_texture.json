@@ -27,6 +27,9 @@
     },
     "tp_mira_lateral": {
       "textures": "textures/blocks/mira_lateral"
+    },
+    "tp_camera_broadcast": {
+      "textures": "textures/blocks/camera_broadcast"
     }
   }
 }

@@ -12,74 +12,14 @@
       "minecraft:render_offsets": {
         "main_hand": {
           "first_person": {
-            "position": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "rotation": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "scale": [
-              0.018,
-              0.018,
-              0.018
-            ]
+            "position": [0.0, 0.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.018, 0.018, 0.018]
           },
           "third_person": {
-            "position": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "rotation": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "scale": [
-              0.018,
-              0.018,
-              0.018
-            ]
-          }
-        },
-        "off_hand": {
-          "first_person": {
-            "position": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "rotation": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "scale": [
-              0.016,
-              0.016,
-              0.016
-            ]
-          },
-          "third_person": {
-            "position": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "rotation": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "scale": [
-              0.016,
-              0.016,
-              0.016
-            ]
+            "position": [0.0, 0.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [0.018, 0.018, 0.018]
           }
         }
       },
@@ -87,9 +27,16 @@
         "value": "item.tp:cam_passagem.name"
       },
       "minecraft:max_stack_size": 1,
-      "minecraft:wearable": {
-        "slot": "slot.weapon.offhand"
-      }
+      "minecraft:food": {
+        "nutrition": 0,
+        "saturation_modifier": 0,
+        "can_always_eat": true
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 0.1,
+        "movement_modifier": 1
+      },
+      "minecraft:use_animation": "none"
     }
   }
 }

@@ -8,7 +8,7 @@ export function showCameraGuide(player) {
     return;
   }
 
-  player.sendMessage("§b§l[TP] Guia das câmeras");
+  player.sendMessage("§b§l[Camera-shino] Guia das câmeras");
   player.sendMessage("§7Clique direito neste item para ver o que cada número faz.");
 
   for (const line of CAMERA_GUIDE_LINES) {

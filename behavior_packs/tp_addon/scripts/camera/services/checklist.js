@@ -8,7 +8,7 @@ export function showBroadcastChecklist(player) {
     return;
   }
 
-  player.sendMessage("§6§l[TP] Checklist — antes de ir ao ar");
+  player.sendMessage("§6§l[Camera-shino] Checklist — antes de ir ao ar");
   player.sendMessage("§7Clique direito neste item sempre que precisar revisar.");
 
   for (const line of BROADCAST_CHECKLIST) {

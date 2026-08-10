@@ -1,5 +1,6 @@
 import { world } from "@minecraft/server";
-import { CAMERA_MARKER_BLOCKS, CAMERA_MIRA_BLOCKS } from "./config.js";import { cameraPlacementStore } from "./services/cameraPlacementStore.js";
+import { CAMERA_CONFIG, CAMERA_MARKER_BLOCKS, CAMERA_MIRA_BLOCKS } from "./config.js";
+import { cameraPlacementStore } from "./services/cameraPlacementStore.js";
 import { getViewDirection, computeAutoTarget } from "./math.js";
 import { isOperator } from "./services/permissions.js";
 
@@ -52,7 +53,7 @@ export function registerCameraMarkerHandlers() {
       }
 
       event.player.sendMessage(
-        `§a[TP] Posição ${MARKER_LABELS[presetFromCamera] ?? presetFromCamera} §7→ §f${formatPos(cameraLocation)}`
+        `§a[Camera-shino] Posição ${MARKER_LABELS[presetFromCamera] ?? presetFromCamera} §7→ §f${formatPos(cameraLocation)}`
       );
       return;
     }
@@ -62,8 +63,27 @@ export function registerCameraMarkerHandlers() {
       cameraPlacementStore.setTarget(presetFromMira, dimensionId, target);
 
       event.player.sendMessage(
-        `§a[TP] Mira ${MARKER_LABELS[presetFromMira] ?? presetFromMira} §7→ §f${formatPos(target)}`
+        `§a[Camera-shino] Mira ${MARKER_LABELS[presetFromMira] ?? presetFromMira} §7→ §f${formatPos(target)}`
       );
+      return;
+    }
+
+    if (blockId === CAMERA_CONFIG.cameraBroadcastBlockId) {
+      const spot = blockCenter(event.block.location);
+
+      event.player.sendMessage(
+        `§a[Camera-shino] Câmera de campo §7→ §f${formatPos(spot)}`
+      );
+
+      for (const player of event.player.dimension.getPlayers()) {
+        if (player.id === event.player.id) {
+          continue;
+        }
+
+        player.sendMessage(
+          "§e📷 §7Comemore na frente desta câmera após marcar gol §7(transmissão)."
+        );
+      }
     }
   });
 }

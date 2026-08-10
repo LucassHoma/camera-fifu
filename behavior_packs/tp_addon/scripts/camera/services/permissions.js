@@ -1,7 +1,7 @@
 import { world } from "@minecraft/server";
 import { CAMERA_CONFIG } from "../config.js";
 
-export const PERMISSION_DENIED_MESSAGE = "§c[TP] Você não tem permissão para usar isso.";
+export const PERMISSION_DENIED_MESSAGE = "§c[Camera-shino] Você não tem permissão para usar isso.";
 
 export function isOperator(player) {
   return player?.isValid && player.hasTag(CAMERA_CONFIG.operatorTag);

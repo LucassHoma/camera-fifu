@@ -8,7 +8,8 @@ import { applyCameraRequest } from "./cameraActions.js";
 import { showBroadcastChecklist } from "./services/checklist.js";
 import { showCameraGuide } from "./services/cameraGuide.js";
 import { requireOperator } from "./services/permissions.js";
-
+import { CAMERA_TABLET_ITEM_ID, handleCameraTabletUse } from "./services/cameraTablet.js";
+import { toggleTransmitMode, isTransmitModeItem } from "./services/ballCollisionBypass.js";
 function getControlAction(itemStack) {
   if (!itemStack) {
     return undefined;
@@ -49,6 +50,26 @@ function handleInfoItemUse(player, infoKind) {
 }
 
 function handleItemUse(player, itemStack) {
+  if (isTransmitModeItem(itemStack?.typeId)) {
+    if (!requireOperator(player)) {
+      return;
+    }
+
+    system.run(() => {
+      toggleTransmitMode(player);
+    });
+    return;
+  }
+
+  if (itemStack?.typeId === CAMERA_TABLET_ITEM_ID) {
+    if (!requireOperator(player)) {
+      return;
+    }
+
+    handleCameraTabletUse(player);
+    return;
+  }
+
   const infoKind = getInfoAction(itemStack?.typeId);
 
   if (infoKind) {
@@ -70,7 +91,12 @@ function isHandledItem(itemStack) {
     return false;
   }
 
-  return Boolean(getInfoAction(itemStack.typeId) || getControlAction(itemStack));
+  return Boolean(
+    isTransmitModeItem(itemStack.typeId) ||
+      itemStack.typeId === CAMERA_TABLET_ITEM_ID ||
+      getInfoAction(itemStack.typeId) ||
+      getControlAction(itemStack)
+  );
 }
 
 export function registerCameraItemHandlers() {

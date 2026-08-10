@@ -18,7 +18,7 @@ export class BallCameraMode extends BaseCameraMode {
 
     if (!preset.hasLocation && isSwitch) {
       manager.player.sendMessage(
-        "§c[TP] Coloque o bloco §fPosição Câmera 2§c no campo antes de usar a Câmera 2."
+        "§c[Camera-shino] Coloque o bloco §fPosição Câmera 2§c no campo antes de usar a Câmera 2."
       );
     }
   }

@@ -34,17 +34,27 @@ export const CAMERA_CONFIG = {
 
   checklistItemId: "tp:checklist",
   cameraGuideItemId: "tp:guia_cameras",
+  tabletPresetsItemId: "tp:tablet_presets",
   transmitModeItemId: "tp:cam_passagem",
+  transmitModeItemIdOn: "tp:cam_passagem_on",
+  /** Bloco de câmera de campo (comemoração). */
+  cameraBroadcastBlockId: "tp:camera_broadcast",
 
-  /** Modo Transmitir (off-hand): invisibilidade, HUD parcial e sem colisão com fc:ball. */
+  /** Modo Transmitir: toggle na mão principal, HUD limpo e follow da bola. */
   transmitMode: {
     checkRadius: 2.75,
     minDistance: 1.05,
     pushStrength: 0.5,
     invisibilitySeconds: 30,
+    slowFallingSeconds: 30,
+    slowFallingAmplifier: 255,
     hideHud: true,
     /** Elementos do /hud hide — hotbar fica visível para trocar câmeras. */
     hideHudElements: ["paper_doll", "armor", "tooltips", "touch_controls"],
+    /** Teleporta o operador acima da bola a cada N ticks (20 = 1s). */
+    ballFollowIntervalTicks: 20,
+    ballFollowHeight: 20,
+    ballGracePeriodTicks: 40,
   },
 
   /** @deprecated Use transmitModeItemId */
@@ -62,22 +72,25 @@ export const CAMERA_CONFIG = {
     "§f[ ] §7Tag §ftv_operator§7 no operador",
     "§f[ ] §7Tag §fjuiz§7 no árbitro",
     "§f[ ] §7Marcadores das câmeras §f4, 5 e 6§7 posicionados e testados",
+    "§f[ ] §7Marcador lateral §fPosição Câmera 6§7 para a Câmera 1",
+    "§f[ ] §7Blocos §ftp:camera_broadcast§7 nos pontos de comemoração",
     "§f[ ] §7Marcador da câmera §f2§7 (Posição Câmera 2) no campo",
     "§f[ ] §7Bola §ffc:ball§7 funcionando (pack Futcraft ativo)",
     "§f[ ] §7OBS capturando a janela certa do Minecraft da câmera",
     "§f[ ] §7Testar câmeras §f1, 2, 3 e 8§7 por alguns segundos",
     "§f[ ] §7Content Log desligado",
-    "§f[ ] §7Pré-jogo: câmera §f8§7 | Jogo: câmera §f1§7 (automática)",
+    "§f[ ] §7Pré-jogo: câmera §f8§7 | Jogo: câmera §f1§7 (lateral com zoom)",
   ],
 
   /** Linhas exibidas ao usar o item Guia das Câmeras (clique direito). */
   cameraGuideLines: [
-    "§a1 §7— Câmera automática (diretor troca sozinha)",
+    "§a1 §7— Lateral com zoom (segue jogadores na linha de fundo)",
     "§a2 §7— Câmera da bola",
     "§a3 §7— Jogador com a bola ou que fez gol",
     "§a4, 5, 6 §7— Câmeras fixas no estádio",
     "§a7 §7— Volta à visão normal",
     "§a8 §7— Pré-jogo / seguir juiz",
+    "§e📷 §7— Câmera de Campo: §fclique em cima de um bloco§7 do chão (gramado/concreto)",
   ],
 
   /** FOV padrão do jogador (graus). Zoom = defaultFov / multiplier. */
@@ -101,11 +114,10 @@ export const CAMERA_CONFIG = {
     gracePeriodTicks: 80,
     /** Zoom automático por distância da bola (Câmera 2). FOV mínimo do jogo: 30. */
     zoom: {
-      easeSeconds: 0.3,
+      easeSeconds: 0.5,
       tiers: [
-        { minDistance: 60, multiplier: 4, fov: 30 },
-        { minDistance: 50, multiplier: 3, fov: 33 },
-        { minDistance: 40, multiplier: 2, fov: 35 },
+        { minDistance: 21, multiplier: 1.5, fov: 47 },
+        { minDistance: 0, multiplier: 1, fov: 70 },
       ],
     },
   },
@@ -128,6 +140,26 @@ export const CAMERA_CONFIG = {
     viewDirectionBlend: 0.6,
     /** Só troca de jogador se o novo ficar mais perto da bola por N segundos. */
     targetHoldSeconds: 1.5,
+  },
+
+  sidelineZoomCamera: {
+    smoothFactor: 0.45,
+    focusHeightOffset: 1.0,
+    celebrationFocusHeightOffset: 1.2,
+    gracePeriodTicks: 80,
+    targetHoldSeconds: 1.5,
+    /** Raio máximo bola↔jogador para a Câmera 1 (campos grandes). */
+    maxTargetDistance: 120,
+    /** Zoom gradual por distância (Câmera 1). FOV mínimo do jogo: 30. */
+    zoom: {
+      easeSeconds: 0.75,
+      minFov: 30,
+      maxFov: 52,
+      nearDistance: 6,
+      farDistance: 40,
+      /** Suaviza mudanças de distância antes de calcular o FOV-alvo. */
+      distanceSmoothFactor: 0.1,
+    },
   },
 
   autoCamera: {
@@ -235,7 +267,7 @@ export const CAMERA_INFO_ITEMS = {
 
 /** Item usado (clique direito) = ativa modo de câmera. */
 export const CAMERA_CONTROL_ITEMS = {
-  "tp:controle_auto": { kind: "mode", modeId: "auto", label: "Câmera 1" },
+  "tp:controle_auto": { kind: "mode", modeId: "sidelineZoom", label: "Câmera 1" },
   "tp:controle_bola": { kind: "mode", modeId: "ball", label: "Câmera 2" },
   "tp:controle_jogador": { kind: "mode", modeId: "player", label: "Câmera 3" },
   "tp:controle_torcida": { kind: "fixed", presetId: "camera_torcida", label: "Câmera 4" },
@@ -257,6 +289,7 @@ export const CAMERA_KIT_ITEMS = [
   { id: "tp:controle_pregame", amount: 1 },
   { id: "tp:checklist", amount: 1 },
   { id: "tp:guia_cameras", amount: 1 },
+  { id: "tp:tablet_presets", amount: 1 },
   { id: "tp:cam_passagem", amount: 1 },
   { id: "tp:camera_bola", amount: 4 },
   { id: "tp:camera_torcida", amount: 4 },
@@ -265,11 +298,14 @@ export const CAMERA_KIT_ITEMS = [
   { id: "tp:mira_gol", amount: 4 },
   { id: "tp:camera_lateral", amount: 4 },
   { id: "tp:mira_lateral", amount: 4 },
+  { id: "tp:camera_broadcast", amount: 4 },
 ];
 
 /** Mapeamento conceitual F5–F9 → modos internos. */
 export const CAMERA_MODE_ALIASES = {
-  f5: "auto",
+  f5: "sidelineZoom",
+  sideline: "sidelineZoom",
+  lateralzoom: "sidelineZoom",
   auto: "auto",
   automatico: "auto",
 

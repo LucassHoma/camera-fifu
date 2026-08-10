@@ -1,37 +1,91 @@
-import { EquipmentSlot, world } from "@minecraft/server";
+import { EquipmentSlot, ItemStack, world } from "@minecraft/server";
 import { CAMERA_CONFIG } from "../config.js";
+import { ballTracker } from "./ballTracker.js";
 import { isOperator } from "./permissions.js";
 
-/** @type {Set<string>} */
+/** @type {Set<string>} operadores com modo transmitir ligado */
+const toggledTransmitPlayers = new Set();
+
+/** @type {Set<string>} operadores com efeitos aplicados (HUD/invisível) */
 const activeTransmitPlayers = new Set();
+
+/** @type {Map<string, number>} último tick de teleporte por jogador */
+const lastBallTeleportTick = new Map();
+
+let transmitSystemTick = 0;
+
+export const TRANSMIT_MODE_ITEM_ID =
+  CAMERA_CONFIG.transmitModeItemId ?? CAMERA_CONFIG.ballBypassItemId;
+
+export const TRANSMIT_MODE_ITEM_ON_ID =
+  CAMERA_CONFIG.transmitModeItemIdOn ?? "tp:cam_passagem_on";
+
+export function isTransmitModeItem(typeId) {
+  return typeId === TRANSMIT_MODE_ITEM_ID || typeId === TRANSMIT_MODE_ITEM_ON_ID;
+}
 
 function getTransmitSettings() {
   return CAMERA_CONFIG.transmitMode ?? CAMERA_CONFIG.ballBypass ?? {};
 }
 
-function getTransmitItemId() {
-  return CAMERA_CONFIG.transmitModeItemId ?? CAMERA_CONFIG.ballBypassItemId;
-}
-
-function hasTransmitItemInOffhand(player) {
-  const itemId = getTransmitItemId();
-
-  if (!itemId) {
-    return false;
-  }
-
+function hasTransmitItemInMainhand(player) {
   try {
     const equippable = player.getComponent("minecraft:equippable");
-    const offhand = equippable?.getEquipment(EquipmentSlot.Offhand);
+    const mainhand = equippable?.getEquipment(EquipmentSlot.Mainhand);
 
-    return offhand?.typeId === itemId;
+    return isTransmitModeItem(mainhand?.typeId);
   } catch {
     return false;
   }
 }
 
-function isTransmitModeActive(player) {
-  return isOperator(player) && hasTransmitItemInOffhand(player);
+function setTransmitItemVisual(player, active) {
+  try {
+    const equippable = player.getComponent("minecraft:equippable");
+    const mainhand = equippable?.getEquipment(EquipmentSlot.Mainhand);
+
+    if (!isTransmitModeItem(mainhand?.typeId)) {
+      return;
+    }
+
+    const targetId = active ? TRANSMIT_MODE_ITEM_ON_ID : TRANSMIT_MODE_ITEM_ID;
+    equippable.setEquipment(EquipmentSlot.Mainhand, new ItemStack(targetId, 1));
+  } catch {
+    // ignore
+  }
+}
+
+export function isTransmitModeActive(player) {
+  return isOperator(player) && toggledTransmitPlayers.has(player.id);
+}
+
+export function toggleTransmitMode(player) {
+  if (!isOperator(player)) {
+    return false;
+  }
+
+  if (!hasTransmitItemInMainhand(player)) {
+    player.sendMessage(
+      "§c[Camera-shino] Segure o §fModo Transmitir§c na mão principal para alternar."
+    );
+    return false;
+  }
+
+  if (isTransmitModeActive(player)) {
+    toggledTransmitPlayers.delete(player.id);
+    lastBallTeleportTick.delete(player.id);
+    clearTransmitEffects(player);
+    setTransmitItemVisual(player, false);
+    player.sendMessage("§7[Camera-shino] Modo Transmitir §c— inativo.");
+    return true;
+  }
+
+  toggledTransmitPlayers.add(player.id);
+  applyTransmitEffects(player);
+  setTransmitItemVisual(player, true);
+  teleportAboveBall(player, true);
+  player.sendMessage("§7[Camera-shino] Modo Transmitir §a— ativo.");
+  return true;
 }
 
 function applyTransmitEffects(player) {
@@ -47,6 +101,18 @@ function applyTransmitEffects(player) {
     // Efeito indisponível nesta versão.
   }
 
+  const slowFallingSeconds = settings.slowFallingSeconds ?? durationSeconds;
+  const slowFallingAmplifier = settings.slowFallingAmplifier ?? 255;
+
+  try {
+    player.addEffect("slow_falling", slowFallingSeconds, {
+      amplifier: slowFallingAmplifier,
+      showParticles: false,
+    });
+  } catch {
+    // Efeito indisponível nesta versão.
+  }
+
   if (settings.hideHud !== false) {
     tryHideHud(player);
   }
@@ -55,6 +121,7 @@ function applyTransmitEffects(player) {
 function clearTransmitEffects(player) {
   try {
     player.removeEffect("invisibility");
+    player.removeEffect("slow_falling");
   } catch {
     // ignore
   }
@@ -94,6 +161,48 @@ function tryShowHud(player) {
   } catch {
     // ignore
   }
+}
+
+function teleportAboveBall(player, force = false) {
+  const settings = getTransmitSettings();
+  const intervalTicks = settings.ballFollowIntervalTicks ?? 20;
+  const heightOffset = settings.ballFollowHeight ?? 20;
+  const lastTick = lastBallTeleportTick.get(player.id) ?? 0;
+
+  if (!force && transmitSystemTick - lastTick < intervalTicks) {
+    return false;
+  }
+
+  const snapshot = ballTracker.getSnapshot(
+    player.dimension,
+    transmitSystemTick,
+    settings.ballGracePeriodTicks ?? 40
+  );
+
+  if (!snapshot.available || !snapshot.location) {
+    return false;
+  }
+
+  try {
+    player.teleport(
+      {
+        x: snapshot.location.x,
+        y: snapshot.location.y + heightOffset,
+        z: snapshot.location.z,
+      },
+      {
+        dimension: player.dimension,
+      }
+    );
+    lastBallTeleportTick.set(player.id, transmitSystemTick);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function tickBallFollowTeleport(player) {
+  teleportAboveBall(player);
 }
 
 function repelBallFromPlayer(ball, player, minDistance, pushStrength) {
@@ -151,6 +260,7 @@ function tickBallRepel(player) {
 }
 
 export function tickTransmitMode() {
+  transmitSystemTick += CAMERA_CONFIG.updateIntervalTicks;
   const seen = new Set();
 
   for (const player of world.getPlayers()) {
@@ -162,6 +272,7 @@ export function tickTransmitMode() {
 
     if (isTransmitModeActive(player)) {
       applyTransmitEffects(player);
+      tickBallFollowTeleport(player);
       tickBallRepel(player);
       activeTransmitPlayers.add(player.id);
       continue;
@@ -212,7 +323,9 @@ export function registerTransmitModeHandlers() {
   });
 
   world.afterEvents.playerLeave.subscribe((event) => {
+    toggledTransmitPlayers.delete(event.playerId);
     activeTransmitPlayers.delete(event.playerId);
+    lastBallTeleportTick.delete(event.playerId);
   });
 }
 

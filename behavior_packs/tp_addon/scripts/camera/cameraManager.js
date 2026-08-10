@@ -7,7 +7,7 @@ import { applyCameraFov, resetCameraFov } from "./services/cameraFov.js";
 import { ZoomTransition } from "./services/zoomTransition.js";
 import { CameraDebug, cameraDebugLog } from "./services/debug.js";
 
-const ADDON_ID = "tp_addon";
+const ADDON_ID = "camera_shino";
 
 /** @type {Map<string, CameraManager>} */
 const managers = new Map();
@@ -60,12 +60,17 @@ export class CameraManager {
     this.fixedPresetId = options.presetId;
     this.active = true;
 
-    if (modeId === "ball" || modeId === "auto") {
-      this.zoomTransition.reset(CAMERA_CONFIG.defaultFov ?? 70, true);
+    if (modeId === "ball" || modeId === "auto" || modeId === "sidelineZoom") {
+      const initialFov =
+        modeId === "sidelineZoom"
+          ? (CAMERA_CONFIG.sidelineZoomCamera.zoom?.maxFov ?? 52)
+          : (CAMERA_CONFIG.defaultFov ?? 70);
+
+      this.zoomTransition.reset(initialFov, true);
     }
 
     this.mode.onEnter(this, true);
-    this.player.sendMessage(`§7[TP] ${displayName} §7— ativa.`);
+    this.player.sendMessage(`§7[Camera-shino] ${displayName} §7— ativa.`);
 
     this.applyModeTarget();
 
@@ -98,7 +103,7 @@ export class CameraManager {
       }
     }
 
-    this.player.sendMessage(`§7[TP] ${displayName} §7— visão normal restaurada.`);
+    this.player.sendMessage(`§7[Camera-shino] ${displayName} §7— visão normal restaurada.`);
   }
 
   getLastTarget() {
@@ -175,6 +180,7 @@ export class CameraManager {
   applyFov(targetFov) {
     const useBallZoom =
       this.modeId === "ball" ||
+      this.modeId === "sidelineZoom" ||
       (this.modeId === "auto" && this.mode.getActiveSubMode?.() === "ball");
 
     if (!useBallZoom) {
@@ -182,9 +188,15 @@ export class CameraManager {
       return;
     }
 
-    const easeSeconds = CAMERA_CONFIG.ballCamera.zoom?.easeSeconds ?? 0.3;
+    const zoomConfig =
+      this.modeId === "sidelineZoom"
+        ? CAMERA_CONFIG.sidelineZoomCamera.zoom
+        : CAMERA_CONFIG.ballCamera.zoom;
+    const easeSeconds = zoomConfig?.easeSeconds ?? 0.3;
     const tickSeconds = CAMERA_CONFIG.updateIntervalTicks / 20;
-    const displayFov = this.zoomTransition.update(targetFov, easeSeconds, tickSeconds);
+    const displayFov = this.zoomTransition.update(targetFov, easeSeconds, tickSeconds, {
+      easeInOut: this.modeId === "sidelineZoom",
+    });
 
     applyCameraFov(this.player, displayFov);
   }

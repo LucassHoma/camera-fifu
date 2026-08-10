@@ -2,7 +2,7 @@ import { world } from "@minecraft/server";
 import { CAMERA_CONFIG } from "../config.js";
 import { cameraDebugLog } from "./debug.js";
 
-const ADDON_ID = "tp_addon";
+const ADDON_ID = "camera_shino";
 
 /**
  * Detecta jogadores com can_celebrate e registra mudanças de estado.

@@ -2,11 +2,13 @@ import { AutoCameraMode } from "./autoCamera.js";
 import { BallCameraMode } from "./ballCamera.js";
 import { PlayerCameraMode } from "./playerCamera.js";
 import { PreGameCameraMode } from "./pregameCamera.js";
+import { SidelineZoomCameraMode } from "./sidelineZoomCamera.js";
 import { FixedCameraMode } from "./fixedCamera.js";
 import { DEFAULT_FIXED_PRESET } from "../config.js";
 
 /** Registro de modos dinâmicos — expanda aqui (celebration, replay, etc.). */
 export const CAMERA_MODES = {
+  sidelineZoom: SidelineZoomCameraMode,
   auto: AutoCameraMode,
   ball: BallCameraMode,
   player: PlayerCameraMode,

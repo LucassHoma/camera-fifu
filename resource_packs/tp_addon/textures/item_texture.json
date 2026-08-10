@@ -37,6 +37,12 @@
     },
     "tp_cam_passagem": {
       "textures": "textures/items/cam_passagem"
+    },
+    "tp_cam_passagem_on": {
+      "textures": "textures/items/cam_passagem_on"
+    },
+    "tp_tablet_presets": {
+      "textures": "textures/items/tablet_presets"
     }
   }
 }

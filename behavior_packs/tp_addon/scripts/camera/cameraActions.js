@@ -3,7 +3,7 @@ import { getCameraManager } from "./cameraManager.js";
 
 /** Mapeamento Câmera 1–8 → ação interna. */
 const CAMERA_BY_NUMBER = {
-  1: { kind: "mode", modeId: "auto", label: "Câmera 1" },
+  1: { kind: "mode", modeId: "sidelineZoom", label: "Câmera 1" },
   2: { kind: "mode", modeId: "ball", label: "Câmera 2" },
   3: { kind: "mode", modeId: "player", label: "Câmera 3" },
   4: { kind: "fixed", presetId: "camera_torcida", label: "Câmera 4" },

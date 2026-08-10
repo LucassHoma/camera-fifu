@@ -1,6 +1,6 @@
 import { CAMERA_CONFIG } from "../config.js";
 
-const ADDON_ID = "tp_addon";
+const ADDON_ID = "camera_shino";
 
 /**
  * Debug opcional do sistema de câmeras.

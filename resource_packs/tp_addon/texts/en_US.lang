@@ -20,9 +20,11 @@ block.tp:mira_gol.name=Camera 5 Aim
 
 block.tp:mira_lateral.name=Camera 6 Aim
 
+block.tp:camera_broadcast.name=Field Camera
 
 
-item.tp:controle_auto.name=Camera 1
+
+item.tp:controle_auto.name=Camera 1 — Sideline Zoom
 
 item.tp:controle_bola.name=Camera 2
 
@@ -43,4 +45,8 @@ item.tp:checklist.name=Checklist
 item.tp:guia_cameras.name=Camera Guide
 
 item.tp:cam_passagem.name=Broadcast Mode
+
+item.tp:cam_passagem_on.name=Broadcast Mode (ON)
+
+item.tp:tablet_presets.name=Preset Tablet
 

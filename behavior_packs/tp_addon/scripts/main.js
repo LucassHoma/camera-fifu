@@ -14,8 +14,8 @@ import {
 import { ballTracker } from "./camera/services/ballTracker.js";
 import { celebrationDetector } from "./camera/services/celebrationDetector.js";
 
-const ADDON_ID = "tp_addon";
-const ADDON_VERSION = "1.0.0";
+const ADDON_ID = "camera_shino";
+const ADDON_VERSION = "1.5.0";
 
 let celebrateTickCounter = 0;
 
@@ -30,7 +30,7 @@ world.afterEvents.playerSpawn.subscribe((event) => {
   }
 
   if (!event.player.hasTag(CAMERA_CONFIG.operatorTag)) {
-    event.player.sendMessage("§aTransmissão Profissional §7- addon ativo!");
+    event.player.sendMessage("§aCamera-shino §7- addon ativo!");
   }
 });
 

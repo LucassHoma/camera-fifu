@@ -20,9 +20,11 @@ block.tp:mira_gol.name=Mira Câmera 5
 
 block.tp:mira_lateral.name=Mira Câmera 6
 
+block.tp:camera_broadcast.name=Câmera de Campo
 
 
-item.tp:controle_auto.name=Câmera 1
+
+item.tp:controle_auto.name=Câmera 1 — Lateral com zoom
 
 item.tp:controle_bola.name=Câmera 2
 
@@ -43,4 +45,8 @@ item.tp:checklist.name=Checklist
 item.tp:guia_cameras.name=Guia das Câmeras
 
 item.tp:cam_passagem.name=Modo Transmitir
+
+item.tp:cam_passagem_on.name=Modo Transmitir (ON)
+
+item.tp:tablet_presets.name=Tablet de Presets
 
